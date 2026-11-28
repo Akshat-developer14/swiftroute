@@ -1,12 +1,9 @@
 package com.swiftroute.config;
 
-import io.swagger.v3.oas.models.Components;
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
-import io.swagger.v3.oas.models.security.SecurityRequirement;
-import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -19,23 +16,13 @@ public class OpenApiConfig {
         return new OpenAPI()
                 .info(new Info()
                         .title("SwiftRoute API")
-                        .description("High-performance URL shortener with sub-millisecond Redis redirects, asynchronous analytics, and JWT based stateless authentication")
+                        .description("High-performance URL shortener with sub-millisecond Redis redirects, asynchronous analytics, and JWT based stateless authentication. Call POST /api/v1/auth/login first to authenticate for accessing protected endpoints.")
                         .version("1.0.0")
                         .contact(new Contact()
                                 .name("SwiftRoute Team")
                                 .email("support@swiftroute.com"))
                         .license(new License()
                                 .name("Apache 2.0")
-                                .url("https://springdoc.org")))
-                .addSecurityItem(new SecurityRequirement().addList(SECURITY_SCHEME_NAME))
-                .components(new Components()
-                        .addSecuritySchemes(SECURITY_SCHEME_NAME,
-                                new SecurityScheme()
-                                        .name(SECURITY_SCHEME_NAME)
-                                        .type(SecurityScheme.Type.HTTP)
-                                        .scheme("bearer")
-                                        .bearerFormat("JWT")
-                                        .description("Enter your Access Token (or authenticate via /api/v1/auth/login cookie)")));
-
+                                .url("https://springdoc.org")));
     }
 }
